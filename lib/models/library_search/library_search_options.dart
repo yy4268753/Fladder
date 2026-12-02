@@ -16,7 +16,7 @@ enum SortingOptions {
   folders([ItemSortBy.isfolder]),
   playCount([ItemSortBy.playcount]),
   releaseDate([ItemSortBy.productionyear, ItemSortBy.premieredate]),
-  runTime([ItemSortBy.runtime]),
+  runTime([ItemSortBy.isfolder, ItemSortBy.runtime]),
   random([ItemSortBy.random]);
 
   const SortingOptions(this.value);
