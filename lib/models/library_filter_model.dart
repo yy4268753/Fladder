@@ -49,7 +49,7 @@ abstract class LibraryFilterModel with _$LibraryFilterModel {
       FladderItemType.video: false,
     })
     Map<FladderItemType, bool> types,
-    @Default(SortingOptions.sortName) SortingOptions sortingOption,
+    @Default(SortingOptions.runTime) SortingOptions sortingOption,
     @Default(SortingOrder.ascending) SortingOrder sortOrder,
     bool? favourites,
     @Default(true) bool hideEmptyShows,
