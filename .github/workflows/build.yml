@@ -110,7 +110,7 @@ jobs:
           echo "ARTIFACT_SUFFIX=${{ needs.fetch-info.outputs.build_type }}" >> $GITHUB_OUTPUT
 
       - name: Decode Keystore for release
-        if: needs.fetch-info.outputs.build_type != 'development'
+        if: needs.fetch-info.outputs.build_type == 'development'
         env:
           ENCODED_STRING: ${{ secrets.KEYSTORE_BASE_64 }}
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
@@ -148,7 +148,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Android APK (PRs)
-        if: needs.fetch-info.outputs.build_type != 'development'
+        if: needs.fetch-info.outputs.build_type == 'development'
         run: |
           flutter build apk --debug --split-per-abi --build-number=${{github.run_number}} --flavor production
 
@@ -168,7 +168,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-x86_64-production-debug.apk build/app/outputs/android_artifacts/${{ env.ARTIFACT_SUFFIX }}-x86_64.apk || true
 
       - name: Rename APK and AAB
-        if: needs.fetch-info.outputs.build_type != 'development'
+        if: needs.fetch-info.outputs.build_type == 'development'
         run: |
           mkdir -p build/app/outputs/android_artifacts
           # Move split APKs
