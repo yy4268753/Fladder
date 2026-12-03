@@ -148,12 +148,12 @@ jobs:
         run: flutter pub get
 
       - name: Build Android APK (PRs)
-        if: needs.fetch-info.outputs.build_type == 'development'
+        if: needs.fetch-info.outputs.build_type != 'development'
         run: |
           flutter build apk --debug --split-per-abi --build-number=${{github.run_number}} --flavor production
 
       - name: Build Android APK and AAB
-        if: needs.fetch-info.outputs.build_type != 'development'
+        if: needs.fetch-info.outputs.build_type == 'development'
         run: |
           flutter build apk --release --split-per-abi --build-number=${{github.run_number}} --flavor production
           flutter build appbundle --release --build-number=${{github.run_number}} --flavor production
